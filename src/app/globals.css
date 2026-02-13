@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+/* Print Styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Remove shadows and rounded corners for print */
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  .rounded-lg {
+    border-radius: 0 !important;
+  }
+
+  /* Add borders for print clarity */
+  .bg-white {
+    border: 1px solid #e5e7eb !important;
+  }
+
+  /* Ensure proper page breaks */
+  .space-y-6 > * {
+    page-break-inside: avoid;
+  }
+
+  /* Make tables more compact */
+  table {
+    font-size: 12px;
+  }
+
+  /* Adjust spacing for print */
+  .max-w-6xl {
+    max-width: 100% !important;
+  }
+
+  .space-y-6 {
+    gap: 1rem !important;
+  }
+}

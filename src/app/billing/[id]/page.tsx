@@ -8,6 +8,7 @@ import {
 import { eq } from "drizzle-orm";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import PrintButton from "./PrintButton";
 
 async function addAdvancePayment(formData: FormData) {
   "use server";
@@ -92,9 +93,10 @@ export default async function BillDetailPage({
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center print:hidden">
         <h1 className="text-3xl font-bold text-gray-900">Bill Details</h1>
-        <div className="space-x-4">
+        <div className="flex items-center space-x-4">
+          <PrintButton />
           <Link
             href={`/patients/${patient.id}`}
             className="px-4 py-2 text-blue-600 hover:text-blue-800"
@@ -308,7 +310,7 @@ export default async function BillDetailPage({
 
       {/* Add Advance Payment Form */}
       {bill.balanceAmount > 0 && (
-        <div className="bg-white p-6 rounded-lg shadow-md">
+        <div className="bg-white p-6 rounded-lg shadow-md print:hidden">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">
             Add Advance Payment
           </h2>
@@ -369,7 +371,7 @@ export default async function BillDetailPage({
 
       {/* Finalize Bill */}
       {bill.billType === "draft" && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 print:hidden">
           <h3 className="text-lg font-semibold text-yellow-900 mb-2">
             Draft Bill
           </h3>
