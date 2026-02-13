@@ -1,87 +1,104 @@
-# Active Context: Next.js Starter Template
+# Active Context: Hospital Management System
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Application Status**: ✅ Fully Functional Hospital OPD/IPD Registration & Billing System
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+A complete hospital management system with separate OPD and IPD patient registration, itemized billing with advance payment tracking, and comprehensive patient records management.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Database schema with 7 tables (patients, OPD/IPD registrations, bills, bill items, advance payments, patient attenders)
+- [x] OPD patient registration with attender information
+- [x] IPD patient registration with ward and admission details
+- [x] Patient list and detailed profile pages
+- [x] Itemized billing system with rate and quantity
+- [x] Advance payment tracking with auto-adjustment to balance
+- [x] Draft and final bill types
+- [x] Payment history tracking
+- [x] Comprehensive navigation and layout
+- [x] Tailwind CSS styling throughout
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| `src/db/schema.ts` | Database schema (7 tables) | ✅ Complete |
+| `src/db/index.ts` | Database client | ✅ Complete |
+| `src/app/page.tsx` | Dashboard home page | ✅ Complete |
+| `src/app/layout.tsx` | Root layout with navigation | ✅ Complete |
+| `src/app/opd/register/page.tsx` | OPD registration form | ✅ Complete |
+| `src/app/ipd/register/page.tsx` | IPD registration form | ✅ Complete |
+| `src/app/patients/page.tsx` | Patient list | ✅ Complete |
+| `src/app/patients/[id]/page.tsx` | Patient profile | ✅ Complete |
+| `src/app/billing/page.tsx` | Billing dashboard | ✅ Complete |
+| `src/app/billing/create/page.tsx` | Create bill form | ✅ Complete |
+| `src/app/billing/[id]/page.tsx` | Bill details & payments | ✅ Complete |
+| `src/app/api/billing/create/route.ts` | Bill creation API | ✅ Complete |
+
+## Database Schema
+
+### Tables
+1. **patients** - Patient information (registration no, name, sex, age, contact, address)
+2. **opdRegistrations** - OPD registration records (hospital, doctor, date)
+3. **ipdRegistrations** - IPD registration records (hospital, doctor, ward, admission date)
+4. **patientAttenders** - Attender information (name, relationship, contact)
+5. **bills** - Bill records (type, amounts, balance)
+6. **billItems** - Itemized bill entries (name, rate, quantity, amount)
+7. **advancePayments** - Payment history (amount, method, date, notes)
+
+## Key Features
+
+### Patient Registration
+- **OPD Registration**: Outpatient registration with doctor and hospital details
+- **IPD Registration**: Inpatient registration with ward and admission date/time
+- **Attender Information**: Optional attender details with relationship
+- **Auto-generated Registration Numbers**: OPD{timestamp} or IPD{timestamp}
+
+### Billing System
+- **Itemized Billing**: Add multiple items with rate, quantity, and description
+- **Draft Bills**: Save bills as drafts before finalizing
+- **Final Bills**: Finalize bills to make them official
+- **Advance Payments**: Record advance payments with payment method
+- **Auto-adjustment**: Balance automatically calculated from total - advance paid
+- **Payment History**: Track all advance payments with dates and methods
+
+### Patient Management
+- **Patient List**: View all registered patients with search capability
+- **Patient Profile**: Complete patient details with all registrations, attenders, and bills
+- **Registration History**: View all OPD and IPD registrations for a patient
+
+### Billing Dashboard
+- **Summary Cards**: Total bills, draft bills, final bills, total outstanding
+- **Bill List**: All bills with patient info, amounts, and status
+- **Bill Details**: Complete bill view with items, payments, and actions
 
 ## Current Focus
 
-The template is ready. Next steps depend on user requirements:
+The hospital management system is fully functional with all core features implemented:
+- ✅ Patient registration (OPD/IPD)
+- ✅ Itemized billing
+- ✅ Advance payment tracking
+- ✅ Draft/Final bill workflow
+- ✅ Patient profiles
+- ✅ Attender information
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## Navigation Structure
 
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
 ```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
+Home (/)
+├── OPD Registration (/opd/register)
+├── IPD Registration (/ipd/register)
+├── Patients (/patients)
+│   └── Patient Profile (/patients/[id])
+│       └── Create Bill (/billing/create?patientId=[id])
+└── Billing (/billing)
+    └── Bill Details (/billing/[id])
 ```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
+| 2026-02-13 | Complete hospital OPD/IPD registration and billing system with database |
